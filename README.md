@@ -1,161 +1,161 @@
-
 # Autonomous Mission Supervisor
 
 ## What is Autonomous Mission Supervisor?
 
-Autonomous Mission Supervisor (AMS) is a software solution that receives telemetry from a generic autonomous system and evaluates its operational state.
+Autonomous Mission Supervisor (AMS) is a platform-independent mission supervision component for autonomous systems.
 
-Based on predefined decision logic, it determines whether the mission can safely continue or whether corrective actions should be recommended or triggered.
+AMS continuously monitors operational telemetry, evaluates the current operational state using deterministic engineering rules, and produces explainable operational assessments together with recommended mitigation actions.
 
-AMS acts as the mission decision engine. It does not control the autonomous platform directly but provides safety-oriented decisions that can be consumed by higher-level autonomous software.
+AMS does **not** control the autonomous platform. Instead, it provides an additional layer of mission supervision that can be consumed by a Mission Control System or presented to a human operator.
 
 ---
 
 ## Why does this project exist?
 
-This project is a proof of concept created to demonstrate professional software engineering, systems engineering, and software verification practices used in the development of autonomous systems such as drones and robotic platforms.
+This project is a proof of concept created to demonstrate professional software engineering and systems engineering practices used in the development of safety-oriented autonomous systems.
 
-The primary objective is not to build a drone, but to demonstrate how software for safety-critical autonomous systems should be designed, documented, implemented, and verified.
+The primary objective is not to build a drone or an autopilot, but to demonstrate how a reusable mission supervision component should be specified, designed, implemented, verified and documented.
 
 ---
 
 ## What problem does it solve?
 
-A generic autonomous platform continuously provides telemetry such as:
+Autonomous platforms continuously generate telemetry describing their operational state.
 
-- GPS
+Examples include:
+
 - Battery
+- GPS
 - IMU
-- Altitude
 - Radio Link
-- Mission State
+- Altitude
 - Wind
 - Obstacle Detection
+- Mission State
 
-AMS evaluates this information to determine whether the system remains in a safe operational state while successfully executing its mission.
+AMS evaluates this information and determines whether current operational conditions may jeopardise mission execution.
 
-If one or more conditions jeopardise the safety of the platform or compromise mission success, AMS recommends the most appropriate mitigation strategy in order to minimise the risk of losing the vehicle, its payload, or the mission objective.
+Rather than directly controlling the vehicle, AMS produces operational assessments explaining:
 
-### Example
+- the detected conditions;
+- their operational impact;
+- the reasons behind the assessment;
+- recommended mitigation actions.
 
-**Input**
+The final operational decision always remains the responsibility of the integrating Mission Control System or the human operator.
 
-```
+---
+
+## Example
+
+### Input
+
+```text
 Battery = 11%
 
 GPS = Lost
 
-Radio = Good
+Radio Link = Good
 
-Mission = Survey
+Mission State = In Progress
 ```
 
-**Output**
+### AMS Assessment
 
-```
-ABORT MISSION
+```text
+Assessment:
+Mission Execution at Risk
 
-Reason:
+Detected Conditions:
 - Battery Critical
 - GPS Lost
 
-Priority:
-Return To Home impossible
+Operational Impact:
+Reliable mission continuation can no longer be guaranteed.
 
-Recommended Action:
-Emergency Landing
+Recommended Actions:
+- Evaluate mission continuation
+- Consider Emergency Landing
 ```
 
 ---
 
 ## Project Goals
 
-### Goal 1
+The project aims to demonstrate:
 
-Follow recognised software engineering standards and best practices, including:
-
-- PEP 8
-- SOLID principles
-- Clear naming conventions
-- Structured logging
-- Consistent exception handling
-- Relevant software engineering standards where applicable
-
-### Goal 2
-
-Design a modular architecture that can be extended and maintained as the project evolves.
-
-### Goal 3
-
-Maintain complete traceability between:
-
-- Requirements
-- Architecture
-- Source Code
-- Tests
-- Documentation
-- Releases
-
-### Goal 4
-
-Develop software that is:
-
-- Testable
-- Easy to debug
-- Resilient
-- Fault tolerant where appropriate
-- Safe
-- Secure against misuse and interference
-
-### Goal 5
-
-Provide a solution that can be easily integrated into larger autonomous systems.
+- Professional systems engineering practices.
+- Modular software architecture.
+- Deterministic and explainable operational assessments.
+- Complete traceability between requirements, architecture, implementation and verification.
+- Comprehensive automated testing.
+- High maintainability and extensibility.
+- Platform-independent design.
 
 ---
 
-## Project Scope
+## System Responsibilities
 
 AMS is responsible for:
 
-- Receiving telemetry from an autonomous platform
-- Evaluating the current operational state
-- Applying mission and safety decision logic
-- Producing recommendations or decisions for the higher-level autonomous software
+- Receiving operational telemetry.
+- Monitoring platform health.
+- Evaluating operational conditions.
+- Identifying situations that may compromise mission execution.
+- Producing operational assessments.
+- Providing recommended mitigation actions.
+
+AMS is **not** responsible for:
+
+- Flight control.
+- Navigation.
+- Mission planning.
+- Tactical decision making.
+- Executing vehicle commands.
+- Hardware control.
+- Sensor management.
 
 ---
 
-## Out of Scope
+## Integration
 
-AMS does **not**:
+AMS is designed as an independent software component.
 
-- Control the autonomous vehicle directly
-- Interface with hardware
-- Perform flight control
-- Implement navigation algorithms
-- Replace the autonomous platform's onboard software
+The initial implementation uses a deterministic telemetry simulator to demonstrate the complete engineering workflow without requiring a real autonomous platform.
+
+The architecture is intentionally platform-independent and is designed so that platform-specific adapters can be introduced in future versions without modifying the internal assessment logic.
 
 ---
 
-## Current Project Status
+## Repository Goals
+
+This repository demonstrates not only software implementation but also the complete engineering process behind the development of a mission supervision component, including:
+
+- Vision
+- Requirements
+- System Architecture
+- Risk Analysis
+- Verification Strategy
+- Automated Testing
+- Documentation
+- Release Management
+
+---
+
+## Current Status
 
 Project initialisation.
 
-The documentation phase is currently in progress.
-
----
-
-## Repository Structure
-
-Project documentation and source code are organised into dedicated directories in order to maintain clear separation between requirements, architecture, implementation, verification, and supporting artefacts.
+The project is currently in the engineering and documentation phase.
 
 ---
 
 ## Roadmap
 
-- Define project vision
+- Define product vision
 - Define system requirements
-- Design the system architecture
-- Implement the mission decision engine
+- Design the software architecture
+- Implement the assessment engine
 - Develop automated tests
-- Validate the complete system
+- Verify system behaviour
 - Release version 1.0
